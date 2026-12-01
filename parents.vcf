@@ -1,0 +1,16 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Lindley;Todd;;;
+FN:Todd Lindley
+TITLE:Papa
+TEL;TYPE=CELL,VOICE,PREF:+17204620858
+NOTE:Papa, babysitter card
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:Laughland;Sofia;;;
+FN:Sofia Laughland
+TITLE:Mama
+TEL;TYPE=CELL,VOICE,PREF:+15202080537
+NOTE:Mama, babysitter card
+END:VCARD

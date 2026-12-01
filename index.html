@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0B1C2C">
+  <meta name="description" content="Babysitter card for Vera: emergency contacts, dietary notes, and the language guide.">
+  <title>Babysitter Card — Vera</title>
+  <style>
+    @font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Cinzel';src:url('assets/fonts/Cinzel-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Playfair Display';src:url('assets/fonts/PlayfairDisplay-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap;}
+    @font-face{font-family:'Cormorant Garamond';src:url('assets/fonts/CormorantGaramond-Italic.ttf') format('truetype');font-weight:500;font-style:italic;font-display:swap;}
+    @font-face{font-family:'Source Sans 3';src:url('assets/fonts/SourceSans3-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Source Sans 3';src:url('assets/fonts/SourceSans3-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Source Sans 3';src:url('assets/fonts/SourceSans3-Semibold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
+    @font-face{font-family:'Source Sans 3';src:url('assets/fonts/SourceSans3-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
+    :root {
+      --navy: #0B1C2C;
+      --navy-deep: #07131E;
+      --panel: #152838;
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --cream: #F4EFE3;
+      --cream-dark: #E8E0D0;
+      --alert: #8C2F2F;
+      --alert-bg: #F8E8E6;
+      --teal: #008390;
+      --muted: #5E6E7A;
+      --ink: #0B1C2C;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 500px at 50% -80px, rgba(201,168,76,0.16), transparent 60%),
+        var(--cream);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+    @media (min-width: 640px) {
+      .wrap { max-width: 520px; padding-top: 28px; }
+    }
+    .banner-911 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--alert);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(140,47,47,0.22);
+    }
+    .banner-911 strong {
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
+      font-weight: 700;
+    }
+    .banner-911 span {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+    header.hero {
+      text-align: center;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: var(--cream);
+      border-radius: 20px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 16px 36px rgba(11,28,44,0.22);
+      margin-bottom: 14px;
+    }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .ornament:before, .ornament:after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament:after { background: linear-gradient(90deg, var(--gold), transparent); }
+    .cross {
+      width: 12px;
+      height: 20px;
+      position: relative;
+    }
+    .cross:before, .cross:after {
+      content: "";
+      position: absolute;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+    .cross:before { width: 2px; height: 16px; left: 5px; top: 0; }
+    .cross:after { width: 10px; height: 2px; left: 1px; top: 5px; }
+    .eyebrow {
+      font-family: Cinzel, "Palatino Linotype", serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-family: "Playfair Display", "Palatino Linotype", Palatino, serif;
+      font-weight: 600;
+      font-size: clamp(1.85rem, 7vw, 2.35rem);
+      letter-spacing: 0.01em;
+      margin: 0 0 4px;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .subtitle {
+      font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.18rem;
+      color: var(--gold-light);
+      margin: 0 0 12px;
+    }
+    .intro {
+      margin: 0 auto;
+      max-width: 28rem;
+      font-size: 0.92rem;
+      color: rgba(244,239,227,0.86);
+    }
+    .actions {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-family: inherit;
+      border: 1px solid transparent;
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn.primary {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 6px 16px rgba(201,168,76,0.28);
+    }
+    .btn.primary:hover { filter: brightness(1.05); }
+    .btn.ghost {
+      background: #fffdf8;
+      color: var(--navy);
+      border-color: rgba(201,168,76,0.7);
+    }
+    .btn.ghost:hover { background: rgba(201,168,76,0.14); }
+    .lang-blurb {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: -6px 0 16px;
+    }
+    .card {
+      background: #fffdf8;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 16px;
+      padding: 16px 16px 12px;
+      margin: 0 0 12px;
+      box-shadow: 0 4px 16px rgba(11,28,44,0.05);
+    }
+    .card h2 {
+      font-family: Cinzel, "Palatino Linotype", serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 0 10px;
+      text-align: center;
+    }
+    .section-note {
+      text-align: center;
+      margin: -4px 0 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .people { display: flex; flex-direction: column; gap: 8px; }
+    .person {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 10px 12px;
+      border-radius: 12px;
+      background: rgba(11,28,44,0.035);
+    }
+    .role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6a5a2e;
+    }
+    .name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.12rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .org {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .calls { display: flex; flex-direction: column; gap: 6px; }
+    a.call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      background: var(--navy);
+      color: var(--cream);
+    }
+    a.call svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    a.call.text {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid rgba(11,28,44,0.22);
+      font-size: 0.92rem;
+    }
+    .chips {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .chips li {
+      background: var(--alert-bg);
+      color: var(--alert);
+      border: 1px solid rgba(140,47,47,0.18);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .schedule {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .schedule li {
+      display: grid;
+      grid-template-columns: 6.2rem 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 7px 4px;
+      border-top: 1px solid rgba(201,168,76,0.28);
+      font-size: 0.98rem;
+    }
+    .schedule li:first-child { border-top: 0; }
+    .schedule time {
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer .again {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--alert);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="banner-911" href="tel:911">
+      <strong>If this is an emergency, call 911 first</strong>
+      <span>Then call Papa or Mama</span>
+    </a>
+
+    <header class="hero">
+      <div class="ornament"><span class="cross" aria-hidden="true"></span></div>
+      <p class="eyebrow">Household sitter card</p>
+      <h1>Vera</h1>
+      <p class="subtitle">For sitters caring for Vera</p>
+      <p class="intro">Keep this page handy while you are with Vera. In an emergency, call 911 first, then Papa or Mama.</p>
+    </header>
+
+    <div class="actions">
+      <a class="btn primary" href="language.html?child=vera">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2zm0 0v14h12"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 8h8M8 12h6"/></svg>
+        <span>Open Vera&#x27;s language guide</span>
+      </a>
+      <a class="btn ghost" href="parents.vcf" download="parents.vcf">Save parents' contacts</a>
+    </div>
+    <p class="lang-blurb">Words and phrases Vera may say or need to hear, with phonetic spellings in Russian and Spanish.</p>
+
+    
+    <section class="card" id="parents">
+      <h2>Call first</h2>
+      <div class="people">
+        
+      <article class="person">
+        <div class="who">
+          <div class="role">Papa</div>
+          <div class="name">Todd Lindley</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+17204620858">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (720) 462-0858</span>
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="who">
+          <div class="role">Mama</div>
+          <div class="name">Sofia Laughland</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+15202080537">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (520) 208-0537</span>
+          </a>
+          
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="card" id="family">
+      <h2>Family</h2>
+      <div class="people">
+        
+      <article class="person">
+        <div class="who">
+          <div class="role">Relative</div>
+          <div class="name">Uncle K</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+19074186706">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (907) 418-6706</span>
+          </a>
+          
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="card" id="emergency">
+      <h2>Emergency contacts</h2>
+      <div class="people">
+        
+      <article class="person">
+        <div class="who">
+          <div class="role">Emergency contact</div>
+          <div class="name">Leanne Werner</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+12103650080">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (210) 365-0080</span>
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="who">
+          <div class="role">Emergency contact</div>
+          <div class="name">Sara Tansey</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+12692070208">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (269) 207-0208</span>
+          </a>
+          
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="card" id="doctors">
+      <h2>Doctors</h2>
+      <div class="people">
+        
+      <article class="person">
+        <div class="who">
+          <div class="role">Doctor</div>
+          <div class="name">Dr. Erin McCarthur</div>
+          <div class="org">Harmony Health Holistic</div>
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+19072295962">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (907) 229-5962</span>
+          </a>
+          
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="who">
+          <div class="role">Doctor</div>
+          <div class="name">Dr. Liane Ericksen</div>
+          <div class="org">Thrive Alaska</div>
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+19072749355">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (907) 274-9355</span>
+          </a>
+          
+          <a class="call text" href="sms:+19073132329">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+            <span>Text +1 (907) 313-2329</span>
+          </a>
+        </div>
+      </article>
+      </div>
+    </section>
+    
+    <section class="card" id="dietary">
+      <h2>Dietary restrictions</h2>
+      <p class="section-note">For Vera</p>
+      <ul class="chips"><li>No dairy</li><li>Minimal gluten</li><li>No sugar</li></ul>
+    </section>
+    
+    <section class="card" id="schedule">
+      <h2>Daily schedule</h2>
+      <ol class="schedule"><li><time>6:30 AM</time><span>Wake-up</span></li><li><time>7:30 AM</time><span>Breakfast</span></li><li><time>9:30 AM</time><span>1st nap</span></li><li><time>11:30 AM</time><span>Wake-up</span></li><li><time>12:00 PM</time><span>Lunch</span></li><li><time>2:30 PM</time><span>2nd nap</span></li><li><time>4:30 PM</time><span>Wake-up</span></li><li><time>6:00 PM</time><span>Dinner</span></li><li><time>7:00 PM</time><span>Bath time</span></li><li><time>7:30 PM</time><span>Bedtime</span></li></ol>
+    </section>
+
+    <footer>
+      <p><a href="language.html?child=vera">Language guide</a> · <a href="language-vera.pdf">Printable phrases (PDF)</a> · <a href="fridge-card.pdf">Fridge card (PDF)</a></p>
+      <p class="again"><a href="tel:911" class="again">In an emergency, call 911 first.</a></p>
+    </footer>
+  </div>
+</body>
+</html>
