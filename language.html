@@ -285,25 +285,49 @@
       letter-spacing: 0.02em;
     }
     nav.toc a:hover { background: var(--gold-light); }
-    section.category {
-      margin: 0 0 32px;
-      break-inside: avoid;
+    .cat-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 0 0 12px;
     }
-    section.category h2 {
+    details.category {
+      margin: 0 0 10px;
+      break-inside: avoid;
+      background: transparent;
+    }
+    details.category > summary {
       font-family: Cinzel, "Palatino Linotype", serif;
       font-weight: 600;
       font-size: 1.05rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--navy);
-      margin: 0 0 10px;
+      margin: 0;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
       border-bottom: 1px solid var(--gold);
-      padding-bottom: 6px;
+      padding: 10px 4px 8px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--cream);
     }
-    section.category h2 em {
+    details.category > summary::-webkit-details-marker { display: none; }
+    details.category > summary::before {
+      content: "";
+      width: 0.45em;
+      height: 0.45em;
+      border-right: 2px solid var(--navy);
+      border-bottom: 2px solid var(--navy);
+      transform: rotate(-45deg);
+      margin: 0 4px 0 2px;
+      transition: transform .15s ease;
+      flex: none;
+    }
+    details.category[open] > summary::before { transform: rotate(45deg); margin-top: -2px; }
+    details.category > summary em {
       font-family: "Source Sans 3", sans-serif;
       font-style: normal;
       font-weight: 600;
@@ -311,6 +335,29 @@
       letter-spacing: 0.04em;
       color: var(--muted);
     }
+    details.category .table-wrap { padding-top: 8px; }
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(7,19,30,0.28);
+      border: 1px solid rgba(201,168,76,0.55);
+    }
+    .to-top.is-visible { display: inline-flex; }
+    .to-top:hover { background: #16344a; color: var(--gold-light); }
     .table-wrap { width: 100%; overflow-x: auto; }
     table {
       width: 100%;
@@ -473,7 +520,7 @@
       :root { --cream: #fff; }
       body { background: #fff; }
       .page { max-width: none; padding: 0; }
-      .toolbar, .search, .btn, nav.toc, .empty-msg, .child-switch { display: none !important; }
+      .toolbar, .search, .btn, nav.toc, .cat-tools, .empty-msg, .child-switch, .to-top { display: none !important; }
       .key {
         break-inside: avoid;
         border: 1px solid #C9A84C;
@@ -488,14 +535,22 @@
       .subtitle { font-size: 12pt; margin-bottom: 8px; }
       .intro { font-size: 9pt; max-width: none; margin-bottom: 10px; }
       .ornament { margin-bottom: 10px; }
-      section.category { margin-bottom: 10px; break-inside: auto; }
-      section.category h2 {
+      details.category { margin-bottom: 10px; break-inside: auto; }
+      details.category > summary {
         font-size: 10pt;
         break-after: avoid;
         break-inside: avoid;
         background: #fff;
         margin-bottom: 4px;
         padding-bottom: 3px;
+        cursor: default;
+        border-bottom: 1px solid #C9A84C;
+      }
+      details.category > summary::before { display: none !important; }
+      details.category > *:not(summary) {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       .table-wrap { overflow: visible; }
       table, thead, tbody, tr { display: revert; }
@@ -546,7 +601,7 @@
   </style>
 </head>
 <body>
-  <div class="page">
+  <div class="page" id="top">
     <header class="hero">
       <div class="ornament" aria-hidden="true"><span>✝</span></div>
       <h1>Language Guide for Sitters</h1>
@@ -593,6 +648,10 @@
       </ul>
     </aside>
 
+    <div class="cat-tools">
+      <button class="btn" type="button" id="expand-all">Expand all</button>
+      <button class="btn" type="button" id="collapse-all">Collapse all</button>
+    </div>
     <nav class="toc" aria-label="Categories">
       <a href='#food'>Food &amp; Drink</a>
           <a href='#wet-dry'>Wet &amp; Dry</a>
@@ -608,12 +667,16 @@
           <a href='#questions'>Questions</a>
           <a href='#clothes'>Clothes</a>
           <a href='#actions'>Actions</a>
+          <a href='#colors'>Colors</a>
+          <a href='#tableware'>Tableware</a>
+          <a href='#furniture'>Furniture</a>
+          <a href='#descriptions'>Descriptions</a>
     </nav>
 
     <p class="empty-msg" id="empty">No phrases match that search.</p>
 
-    <section class="category" id="food">
-      <h2><span>Food &amp; Drink</span> <em>14</em></h2>
+    <details class="category" id="food">
+      <summary><span>Food &amp; Drink</span> <em>28</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -766,12 +829,165 @@
         <span class='phonetic' lang='en'>NWEH-ses</span>
         <span class='note'>Often walnuts specifically; frutos secos is the general term.</span></td>
       </tr>
+      <tr data-q="milk молоко ma-la-ko молочко ma-lach-ka حليب ha-leeb leche leh-cheh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Milk</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>молоко</span>
+        <span class='phonetic' lang='en'>ma-la-KO</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>молочко</span> <span class='phonetic-inline'>(ma-LACH-ka)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>حليب</bdi></span>
+        <span class='phonetic' lang='en'>ha-LEEB</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>leche</span>
+        <span class='phonetic' lang='en'>LEH-cheh</span></td>
+      </tr>
+      <tr data-q="cream сливки sleef-kee сметана sme-ta-na sour cream, very common at the table todd wrote “creame.” сливки is sweet or cooking cream; сметана is sour cream. please say if one of these is what you meant, or if this is a cream for skin. قشطة &#x27;ish-ta كريمة ka-ree-ma crema kreh-mah nata nah-tah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Cream</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>сливки</span>
+        <span class='phonetic' lang='en'>SLEEF-kee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>сметана</span> <span class='phonetic-inline'>(sme-TA-na)</span> <span class='comment'>— sour cream, very common at the table</span></span>
+        <span class='note'>Todd wrote “Creame.” Сливки is sweet or cooking cream; сметана is sour cream. Please say if one of these is what you meant, or if this is a cream for skin.</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>قشطة</bdi></span>
+        <span class='phonetic' lang='en'>&#x27;ISH-ta</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>كريمة</bdi></span> <span class='phonetic-inline'>(ka-REE-ma)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>crema</span>
+        <span class='phonetic' lang='en'>KREH-mah</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>nata</span> <span class='phonetic-inline'>(NAH-tah)</span></span></td>
+      </tr>
+      <tr data-q="yogurt йогурт yo-goort لبن la-ban in syrian speech لبن means yogurt, not milk. milk is حليب. زبادي za-ba-dee yogur yo-goor">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Yogurt</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>йогурт</span>
+        <span class='phonetic' lang='en'>YO-goort</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>لبن</bdi></span>
+        <span class='phonetic' lang='en'>la-BAN</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>زبادي</bdi></span> <span class='phonetic-inline'>(za-BA-dee)</span></span>
+        <span class='note'>In Syrian speech لبن means yogurt, not milk. Milk is حليب.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>yogur</span>
+        <span class='phonetic' lang='en'>yo-GOOR</span></td>
+      </tr>
+      <tr data-q="juice сок sok сочек so-chek عصير 3a-seer jugo hoo-goh zumo soo-moh in spain">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Juice</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>сок</span>
+        <span class='phonetic' lang='en'>sok</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>сочек</span> <span class='phonetic-inline'>(SO-chek)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>عصير</bdi></span>
+        <span class='phonetic' lang='en'>3a-SEER</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>jugo</span>
+        <span class='phonetic' lang='en'>HOO-goh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>zumo</span> <span class='phonetic-inline'>(SOO-moh)</span> <span class='comment'>— in Spain</span></span></td>
+      </tr>
+      <tr data-q="porridge каша kah-sha this is the general russian word for porridge (buckwheat, rice, millet, and the like). oatmeal, already on the list, is specifically овсянка. كاشا kah-sha a borrowed name for the russian dish. a general word for a cooked cereal porridge is عصيدة (3a-see-da). gachas gah-chahs papilla pah-pee-yah a smooth baby porridge">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Porridge</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>каша</span>
+        <span class='phonetic' lang='en'>KAH-sha</span>
+        <span class='note'>This is the general Russian word for porridge (buckwheat, rice, millet, and the like). Oatmeal, already on the list, is specifically овсянка.</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>كاشا</bdi></span>
+        <span class='phonetic' lang='en'>KAH-sha</span>
+        <span class='note'>A borrowed name for the Russian dish. A general word for a cooked cereal porridge is عصيدة (3a-SEE-da).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>gachas</span>
+        <span class='phonetic' lang='en'>GAH-chahs</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>papilla</span> <span class='phonetic-inline'>(pah-PEE-yah)</span> <span class='comment'>— a smooth baby porridge</span></span></td>
+      </tr>
+      <tr data-q="cheese сыр sir сырок si-rok جبنة jib-ne جبن jubn queso keh-soh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Cheese</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>сыр</span>
+        <span class='phonetic' lang='en'>sir</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>сырок</span> <span class='phonetic-inline'>(si-ROK)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>جبنة</bdi></span>
+        <span class='phonetic' lang='en'>JIB-ne</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>جبن</bdi></span> <span class='phonetic-inline'>(jubn)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>queso</span>
+        <span class='phonetic' lang='en'>KEH-soh</span></td>
+      </tr>
+      <tr data-q="sardines сардины sar-dee-ni سردين sar-deen sardinas sar-dee-nahs">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Sardines</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>сардины</span>
+        <span class='phonetic' lang='en'>sar-DEE-ni</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>سردين</bdi></span>
+        <span class='phonetic' lang='en'>sar-DEEN</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>sardinas</span>
+        <span class='phonetic' lang='en'>sar-DEE-nahs</span></td>
+      </tr>
+      <tr data-q="onions лук look лучок loo-chok بصل ba-sal cebollas seh-bo-yahs cebolla seh-bo-yah one onion">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Onions</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>лук</span>
+        <span class='phonetic' lang='en'>look</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>лучок</span> <span class='phonetic-inline'>(loo-CHOK)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>بصل</bdi></span>
+        <span class='phonetic' lang='en'>BA-sal</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>cebollas</span>
+        <span class='phonetic' lang='en'>seh-BO-yahs</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>cebolla</span> <span class='phonetic-inline'>(seh-BO-yah)</span> <span class='comment'>— one onion</span></span></td>
+      </tr>
+      <tr data-q="tomatoes помидоры pa-mee-do-ri помидор pa-mee-dor one tomato بندورة ban-doo-ra طماطم ta-maa-tim tomates toh-mah-tes">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Tomatoes</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>помидоры</span>
+        <span class='phonetic' lang='en'>pa-mee-DO-ri</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>помидор</span> <span class='phonetic-inline'>(pa-mee-DOR)</span> <span class='comment'>— one tomato</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>بندورة</bdi></span>
+        <span class='phonetic' lang='en'>ban-DOO-ra</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>طماطم</bdi></span> <span class='phonetic-inline'>(ta-MAA-tim)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>tomates</span>
+        <span class='phonetic' lang='en'>toh-MAH-tes</span></td>
+      </tr>
+      <tr data-q="potato картошка kar-tosh-ka بطاطا ba-taa-ta this is the usual syrian word. egyptian speech often uses بطاطس instead. papa pah-pah patata pah-tah-tah in spain">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Potato</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>картошка</span>
+        <span class='phonetic' lang='en'>kar-TOSH-ka</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>بطاطا</bdi></span>
+        <span class='phonetic' lang='en'>ba-TAA-ta</span>
+        <span class='note'>This is the usual Syrian word. Egyptian speech often uses بطاطس instead.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>papa</span>
+        <span class='phonetic' lang='en'>PAH-pah</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>patata</span> <span class='phonetic-inline'>(pah-TAH-tah)</span> <span class='comment'>— in Spain</span></span></td>
+      </tr>
+      <tr data-q="breakfast завтрак zaf-trak فطور f-toor desayuno deh-sah-yoo-noh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Breakfast</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>завтрак</span>
+        <span class='phonetic' lang='en'>ZAF-trak</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>فطور</bdi></span>
+        <span class='phonetic' lang='en'>f-TOOR</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>desayuno</span>
+        <span class='phonetic' lang='en'>deh-sah-YOO-noh</span></td>
+      </tr>
+      <tr data-q="lunch обед a-byet غدا gha-da غداء gha-daa almuerzo al-mwer-soh comida ko-mee-dah in some regions">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Lunch</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>обед</span>
+        <span class='phonetic' lang='en'>a-BYET</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>غدا</bdi></span>
+        <span class='phonetic' lang='en'>GHA-da</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>غداء</bdi></span> <span class='phonetic-inline'>(gha-DAA)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>almuerzo</span>
+        <span class='phonetic' lang='en'>al-MWER-soh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>comida</span> <span class='phonetic-inline'>(ko-MEE-dah)</span> <span class='comment'>— in some regions</span></span></td>
+      </tr>
+      <tr data-q="dinner ужин oo-zhin عشا 3a-sha عشاء 3a-shaa cena seh-nah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Dinner</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>ужин</span>
+        <span class='phonetic' lang='en'>OO-zhin</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>عشا</bdi></span>
+        <span class='phonetic' lang='en'>3A-sha</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>عشاء</bdi></span> <span class='phonetic-inline'>(3a-SHAA)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>cena</span>
+        <span class='phonetic' lang='en'>SEH-nah</span></td>
+      </tr>
+      <tr data-q="tasty вкусно vkus-na ням-ням nyam-nyam طيّب tay-yeb لذيذ la-zeez طيّب is the everyday syrian word. rico ree-koh ¡qué rico! keh ree-koh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Tasty</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>вкусно</span>
+        <span class='phonetic' lang='en'>VKUS-na</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>ням-ням</span> <span class='phonetic-inline'>(nyam-NYAM)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>طيّب</bdi></span>
+        <span class='phonetic' lang='en'>TAY-yeb</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>لذيذ</bdi></span> <span class='phonetic-inline'>(la-ZEEZ)</span></span>
+        <span class='note'>طيّب is the everyday Syrian word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>rico</span>
+        <span class='phonetic' lang='en'>REE-koh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>¡Qué rico!</span> <span class='phonetic-inline'>(keh REE-koh)</span></span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="wet-dry">
-      <h2><span>Wet &amp; Dry</span> <em>2</em></h2>
+    </details>
+    <details class="category" id="wet-dry">
+      <summary><span>Wet &amp; Dry</span> <em>2</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -812,9 +1028,9 @@
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="routines">
-      <h2><span>Daily Routines</span> <em>14</em></h2>
+    </details>
+    <details class="category" id="routines">
+      <summary><span>Daily Routines</span> <em>17</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -989,12 +1205,47 @@
         <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Cepíllate los dientes</span>
         <span class='phonetic' lang='en'>seh-PEE-yah-teh lohs DYEN-tes</span></td>
       </tr>
+      <tr data-q="all done всё vsyaw всё готово vsyaw ga-to-va close to “enough,” but this one means the task or meal is finished. خلص khe-les خلاص kha-laas also used for “enough” ya está yah es-tah se acabó seh ah-kah-bo">
+        <th scope="row" class="col-en" data-label="English"><span class="english">All done</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Всё</span>
+        <span class='phonetic' lang='en'>VSYAW</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Всё готово</span> <span class='phonetic-inline'>(VSYAW ga-TO-va)</span></span>
+        <span class='note'>Close to “Enough,” but this one means the task or meal is finished.</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>خلص</bdi></span>
+        <span class='phonetic' lang='en'>khe-LES</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>خلاص</bdi></span> <span class='phonetic-inline'>(kha-LAAS)</span> <span class='comment'>— also used for “enough”</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Ya está</span>
+        <span class='phonetic' lang='en'>yah es-TAH</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>Se acabó</span> <span class='phonetic-inline'>(seh ah-kah-BO)</span></span></td>
+      </tr>
+      <tr data-q="sit on your bum садись на попу sa-dees na po-pu сядь на попу syat na po-pu قعدي على بومبومك ʾe-dee 3a-la boom-boom-ik said to a girl, using the gentle toddler word for bottom. siéntate en tu pompís syen-tah-teh en too pom-pees">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Sit on your bum</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Садись на попу</span>
+        <span class='phonetic' lang='en'>sa-DEES na PO-pu</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Сядь на попу</span> <span class='phonetic-inline'>(SYAT na PO-pu)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>قعدي على بومبومك</bdi></span>
+        <span class='phonetic' lang='en'>ʾe-DEE 3a-la boom-BOOM-ik</span>
+        <span class='note'>Said to a girl, using the gentle toddler word for bottom.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Siéntate en tu pompís</span>
+        <span class='phonetic' lang='en'>SYEN-tah-teh en too POM-pees</span></td>
+      </tr>
+      <tr data-q="blow on your food подуй на еду pa-dooy na ye-doo подуй pa-dooy just “blow” نفخي عالأكل naf-khee 3al-akl said to a girl. sopla la comida so-plah lah ko-mee-dah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Blow on your food</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Подуй на еду</span>
+        <span class='phonetic' lang='en'>pa-DOOY na ye-DOO</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Подуй</span> <span class='phonetic-inline'>(pa-DOOY)</span> <span class='comment'>— just “blow”</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>نفخي عالأكل</bdi></span>
+        <span class='phonetic' lang='en'>NAF-khee 3al-AKL</span>
+        <span class='note'>Said to a girl.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Sopla la comida</span>
+        <span class='phonetic' lang='en'>SO-plah lah ko-MEE-dah</span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="play">
-      <h2><span>Play</span> <em>4</em></h2>
+    </details>
+    <details class="category" id="play">
+      <summary><span>Play</span> <em>4</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1053,9 +1304,9 @@
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="manners">
-      <h2><span>Manners</span> <em>3</em></h2>
+    </details>
+    <details class="category" id="manners">
+      <summary><span>Manners</span> <em>8</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1100,12 +1351,69 @@
         <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>De nada</span>
         <span class='phonetic' lang='en'>deh NAH-dah</span></td>
       </tr>
+      <tr data-q="hi привет pree-vyet مرحبا mar-ha-ba أهلا ah-la hola oh-lah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Hi</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Привет</span>
+        <span class='phonetic' lang='en'>pree-VYET</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>مرحبا</bdi></span>
+        <span class='phonetic' lang='en'>MAR-ha-ba</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>أهلا</bdi></span> <span class='phonetic-inline'>(AH-la)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Hola</span>
+        <span class='phonetic' lang='en'>OH-lah</span></td>
+      </tr>
+      <tr data-q="bye пока pa-ka пока-пока pa-ka pa-ka бай-бай bai-bai باي bai مع السلامة ma3 es-sa-laa-me adiós ah-dyohs chao chow">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Bye</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Пока</span>
+        <span class='phonetic' lang='en'>pa-KA</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>пока-пока</span> <span class='phonetic-inline'>(pa-KA pa-KA)</span></span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>бай-бай</span> <span class='phonetic-inline'>(bai-BAI)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>باي</bdi></span>
+        <span class='phonetic' lang='en'>bai</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>مع السلامة</bdi></span> <span class='phonetic-inline'>(ma3 es-sa-LAA-me)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Adiós</span>
+        <span class='phonetic' lang='en'>ah-DYOHS</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>Chao</span> <span class='phonetic-inline'>(chow)</span></span></td>
+      </tr>
+      <tr data-q="good job умница oom-nee-tsa the usual praise for a girl. for a boy: молодец (ma-la-dyets). молодец ma-la-dyets شاطرة shaat-ra said to a girl. to a boy: شاطر (shaa-ter). برافو bra-vo ¡muy bien! mwee byen ¡buen trabajo! bwen tra-bah-hoh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Good job</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Умница</span>
+        <span class='phonetic' lang='en'>OOM-nee-tsa</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Молодец</span> <span class='phonetic-inline'>(ma-la-DYETS)</span></span>
+        <span class='note'>The usual praise for a girl. For a boy: молодец (ma-la-DYETS).</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>شاطرة</bdi></span>
+        <span class='phonetic' lang='en'>SHAAT-ra</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>برافو</bdi></span> <span class='phonetic-inline'>(BRA-vo)</span></span>
+        <span class='note'>Said to a girl. To a boy: شاطر (SHAA-ter).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¡Muy bien!</span>
+        <span class='phonetic' lang='en'>mwee BYEN</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>¡Buen trabajo!</span> <span class='phonetic-inline'>(bwen tra-BAH-hoh)</span></span></td>
+      </tr>
+      <tr data-q="yes да da إي ee نعم na3-am إي is the everyday syrian yes. sí see">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Yes</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>да</span>
+        <span class='phonetic' lang='en'>da</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>إي</bdi></span>
+        <span class='phonetic' lang='en'>ee</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>نعم</bdi></span> <span class='phonetic-inline'>(NA3-am)</span></span>
+        <span class='note'>إي is the everyday Syrian yes.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>sí</span>
+        <span class='phonetic' lang='en'>see</span></td>
+      </tr>
+      <tr data-q="no нет nyet لا la no noh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">No</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>нет</span>
+        <span class='phonetic' lang='en'>nyet</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>لا</bdi></span>
+        <span class='phonetic' lang='en'>la</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>no</span>
+        <span class='phonetic' lang='en'>noh</span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="body">
-      <h2><span>Body</span> <em>22</em></h2>
+    </details>
+    <details class="category" id="body">
+      <summary><span>Body</span> <em>24</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1356,12 +1664,38 @@
         <span class='phonetic' lang='en'>vah-HEE-nah</span>
         <span class='note'>Anatomical word. Vulva (VOOL-vah) names the external parts more precisely.</span></td>
       </tr>
+      <tr data-q="belly button пупок poo-pok пупочек poo-pa-chek سرة sur-ra ombligo om-blee-goh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Belly button</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>пупок</span>
+        <span class='phonetic' lang='en'>poo-POK</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>пупочек</span> <span class='phonetic-inline'>(POO-pa-chek)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>سرة</bdi></span>
+        <span class='phonetic' lang='en'>SUR-ra</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>ombligo</span>
+        <span class='phonetic' lang='en'>om-BLEE-goh</span></td>
+      </tr>
+      <tr data-q="it hurts больно bol-na ай-ай ai-ai болит ba-leet it aches / it is hurting todd wrote the russian as “болно,” which is almost certainly больно (ouch / it hurts). واوا waa-wa بوجعني boo-ja3-nee it hurts me واوا is the usual toddler word for a hurt. the everyday adult word is بوجع / بوجعني. duele dweh-leh ¡ay! ai aua ow-ah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">It hurts</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>больно</span>
+        <span class='phonetic' lang='en'>BOL-na</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>ай-ай</span> <span class='phonetic-inline'>(ai-AI)</span></span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>болит</span> <span class='phonetic-inline'>(ba-LEET)</span> <span class='comment'>— it aches / it is hurting</span></span>
+        <span class='note'>Todd wrote the Russian as “Болно,” which is almost certainly больно (ouch / it hurts).</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>واوا</bdi></span>
+        <span class='phonetic' lang='en'>WAA-wa</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بوجعني</bdi></span> <span class='phonetic-inline'>(boo-JA3-nee)</span> <span class='comment'>— it hurts me</span></span>
+        <span class='note'>واوا is the usual toddler word for a hurt. The everyday adult word is بوجع / بوجعني.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>duele</span>
+        <span class='phonetic' lang='en'>DWEH-leh</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='es'>aua</span> <span class='phonetic-inline'>(OW-ah)</span></span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>¡Ay!</span> <span class='phonetic-inline'>(ai)</span></span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="potty">
-      <h2><span>Potty</span> <em>2</em></h2>
+    </details>
+    <details class="category" id="potty">
+      <summary><span>Potty</span> <em>3</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1398,12 +1732,24 @@
         <span class='phonetic' lang='en'>KAH-kah</span>
         <span class='variant'>Also: <span class='native-inline' lang='es'>popó</span> <span class='phonetic-inline'>(po-POH)</span></span></td>
       </tr>
+      <tr data-q="fart пук pook пук-пук pook-pook فسّة fis-se a mild, informal family word. pedo peh-doh pum poom">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Fart</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>пук</span>
+        <span class='phonetic' lang='en'>pook</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>пук-пук</span> <span class='phonetic-inline'>(pook-POOK)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>فسّة</bdi></span>
+        <span class='phonetic' lang='en'>FIS-se</span>
+        <span class='note'>A mild, informal family word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>pedo</span>
+        <span class='phonetic' lang='en'>PEH-doh</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='es'>pum</span> <span class='phonetic-inline'>(poom)</span></span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="direction">
-      <h2><span>Left &amp; Right</span> <em>2</em></h2>
+    </details>
+    <details class="category" id="direction">
+      <summary><span>Left &amp; Right</span> <em>2</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1439,9 +1785,9 @@
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="toys">
-      <h2><span>Toys &amp; Animals</span> <em>19</em></h2>
+    </details>
+    <details class="category" id="toys">
+      <summary><span>Toys &amp; Animals</span> <em>24</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1646,12 +1992,68 @@
         <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>tiburón</span>
         <span class='phonetic' lang='en'>tee-boo-ROHN</span></td>
       </tr>
+      <tr data-q="ball мяч myach мячик mya-chik طابة taa-be كرة ko-ra طابة is the everyday syrian word; كرة is also understood. كرة ko-ra pelota peh-loh-tah balón bah-lohn">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Ball</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>мяч</span>
+        <span class='phonetic' lang='en'>myach</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>мячик</span> <span class='phonetic-inline'>(MYA-chik)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>طابة</bdi></span>
+        <span class='phonetic' lang='en'>TAA-be</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>كرة</bdi></span> <span class='phonetic-inline'>(KO-ra)</span></span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>كرة</bdi></span> <span class='phonetic-inline'>(KO-ra)</span></span>
+        <span class='note'>طابة is the everyday Syrian word; كرة is also understood.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>pelota</span>
+        <span class='phonetic' lang='en'>peh-LOH-tah</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>balón</span> <span class='phonetic-inline'>(bah-LOHN)</span></span></td>
+      </tr>
+      <tr data-q="horse лошадка la-shat-ka лошадь lo-shad the animal, less cutesy حصان h-saan caballo kah-bah-yoh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Horse</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>лошадка</span>
+        <span class='phonetic' lang='en'>la-SHAT-ka</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>лошадь</span> <span class='phonetic-inline'>(LO-shad)</span> <span class='comment'>— the animal, less cutesy</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>حصان</bdi></span>
+        <span class='phonetic' lang='en'>h-SAAN</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>caballo</span>
+        <span class='phonetic' lang='en'>kah-BAH-yoh</span></td>
+      </tr>
+      <tr data-q="snake змея zme-ya змейка zmyay-ka حية hay-ye ثعبان ti3-baan serpiente ser-pyen-teh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Snake</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>змея</span>
+        <span class='phonetic' lang='en'>zme-YA</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>змейка</span> <span class='phonetic-inline'>(ZMYAY-ka)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>حية</bdi></span>
+        <span class='phonetic' lang='en'>HAY-ye</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>ثعبان</bdi></span> <span class='phonetic-inline'>(ti3-BAAN)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>serpiente</span>
+        <span class='phonetic' lang='en'>ser-PYEN-teh</span></td>
+      </tr>
+      <tr data-q="monkey обезьяна a-bez-ya-na обезьянка a-bez-yan-ka قرد &#x27;ird mono moh-noh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Monkey</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>обезьяна</span>
+        <span class='phonetic' lang='en'>a-bez-YA-na</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>обезьянка</span> <span class='phonetic-inline'>(a-bez-YAN-ka)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>قرد</bdi></span>
+        <span class='phonetic' lang='en'>&#x27;IRD</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>mono</span>
+        <span class='phonetic' lang='en'>MOH-noh</span></td>
+      </tr>
+      <tr data-q="bird птичка pteech-ka птица ptee-tsa the more general word عصفور 3as-foor طير teer pájaro pah-hah-ro">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Bird</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>птичка</span>
+        <span class='phonetic' lang='en'>PTEECH-ka</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>птица</span> <span class='phonetic-inline'>(PTEE-tsa)</span> <span class='comment'>— the more general word</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>عصفور</bdi></span>
+        <span class='phonetic' lang='en'>3as-FOOR</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>طير</bdi></span> <span class='phonetic-inline'>(teer)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>pájaro</span>
+        <span class='phonetic' lang='en'>PAH-hah-ro</span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="christmas">
-      <h2><span>Christmas</span> <em>4</em></h2>
+    </details>
+    <details class="category" id="christmas">
+      <summary><span>Christmas</span> <em>4</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1709,9 +2111,9 @@
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="numbers">
-      <h2><span>Numbers</span> <em>10</em></h2>
+    </details>
+    <details class="category" id="numbers">
+      <summary><span>Numbers</span> <em>10</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1824,9 +2226,9 @@
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="questions">
-      <h2><span>Questions</span> <em>7</em></h2>
+    </details>
+    <details class="category" id="questions">
+      <summary><span>Questions</span> <em>14</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -1914,12 +2316,90 @@
         <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Cuándo?</span>
         <span class='phonetic' lang='en'>KWAN-doh</span></td>
       </tr>
+      <tr data-q="is that all? это всё? e-ta vsyaw هيك كلو؟ heek kel-lo هل هذا كل شيء؟ hal haa-dha kul shay ¿eso es todo? eh-so es toh-doh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Is that all?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Это всё?</span>
+        <span class='phonetic' lang='en'>E-ta VSYAW</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>هيك كلو؟</bdi></span>
+        <span class='phonetic' lang='en'>heek KEL-lo</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>هل هذا كل شيء؟</bdi></span> <span class='phonetic-inline'>(hal HAA-dha kul SHAY)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Eso es todo?</span>
+        <span class='phonetic' lang='en'>EH-so es TOH-doh</span></td>
+      </tr>
+      <tr data-q="do you understand? поняла? pa-nya-la feminine, to a girl. to a boy: понял? (pa-nyal). also: понимаешь? (pa-nee-ma-yesh). понимаешь? pa-nee-ma-yesh فهمتي؟ fhim-tee said to a girl. to a boy: فهمت؟ (fhimt). ¿entiendes? en-tyen-des ¿me entiendes? meh en-tyen-des">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Do you understand?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Поняла?</span>
+        <span class='phonetic' lang='en'>pa-nya-LA</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Понимаешь?</span> <span class='phonetic-inline'>(pa-nee-MA-yesh)</span></span>
+        <span class='note'>Feminine, to a girl. To a boy: Понял? (pa-NYAL). Also: Понимаешь? (pa-nee-MA-yesh).</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>فهمتي؟</bdi></span>
+        <span class='phonetic' lang='en'>fhim-TEE</span>
+        <span class='note'>Said to a girl. To a boy: فهمت؟ (fhimt).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Entiendes?</span>
+        <span class='phonetic' lang='en'>en-TYEN-des</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>¿Me entiendes?</span> <span class='phonetic-inline'>(meh en-TYEN-des)</span></span></td>
+      </tr>
+      <tr data-q="what do you want? что ты хочешь? shto ti kho-chesh شو بدك؟ shoo bad-ik said to a girl. to a boy: شو بدك؟ is pronounced shoo bad-ak. ¿qué quieres? keh kyeh-res">
+        <th scope="row" class="col-en" data-label="English"><span class="english">What do you want?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Что ты хочешь?</span>
+        <span class='phonetic' lang='en'>shto ti KHO-chesh</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>شو بدك؟</bdi></span>
+        <span class='phonetic' lang='en'>shoo BAD-ik</span>
+        <span class='note'>Said to a girl. To a boy: شو بدك؟ is pronounced shoo BAD-ak.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Qué quieres?</span>
+        <span class='phonetic' lang='en'>keh KYEH-res</span></td>
+      </tr>
+      <tr data-q="what do you see? что ты видишь? shto ti vee-deesh شو عم تشوفي؟ shoo 3am t-shoo-fee said to a girl. to a boy: شو عم تشوف؟ (shoo 3am t-shoof). ¿qué ves? keh ves">
+        <th scope="row" class="col-en" data-label="English"><span class="english">What do you see?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Что ты видишь?</span>
+        <span class='phonetic' lang='en'>shto ti VEE-deesh</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>شو عم تشوفي؟</bdi></span>
+        <span class='phonetic' lang='en'>shoo 3am t-SHOO-fee</span>
+        <span class='note'>Said to a girl. To a boy: شو عم تشوف؟ (shoo 3am t-SHOOF).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Qué ves?</span>
+        <span class='phonetic' lang='en'>keh ves</span></td>
+      </tr>
+      <tr data-q="who is that? кто это? kto e-ta مين هاد؟ meen haad مين هي؟ meen hee who is she من هذا؟ man haa-dha ¿quién es? kyen es">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Who is that?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Кто это?</span>
+        <span class='phonetic' lang='en'>kto E-ta</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>مين هاد؟</bdi></span>
+        <span class='phonetic' lang='en'>meen haad</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>مين هي؟</bdi></span> <span class='phonetic-inline'>(meen HEE)</span> <span class='comment'>— who is she</span></span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>من هذا؟</bdi></span> <span class='phonetic-inline'>(man HAA-dha)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Quién es?</span>
+        <span class='phonetic' lang='en'>kyen es</span></td>
+      </tr>
+      <tr data-q="what is your name? как тебя зовут? kak te-bya za-voot شو اسمكِ؟ shoo is-mik said to a girl. to a boy: شو اسمك؟ (shoo is-mak). ما اسمكِ؟ ma is-mu-ki ¿cómo te llamas? koh-moh teh yah-mahs">
+        <th scope="row" class="col-en" data-label="English"><span class="english">What is your name?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Как тебя зовут?</span>
+        <span class='phonetic' lang='en'>kak te-BYA za-VOOT</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>شو اسمكِ؟</bdi></span>
+        <span class='phonetic' lang='en'>shoo IS-mik</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>ما اسمكِ؟</bdi></span> <span class='phonetic-inline'>(ma IS-mu-ki)</span></span>
+        <span class='note'>Said to a girl. To a boy: شو اسمك؟ (shoo IS-mak).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Cómo te llamas?</span>
+        <span class='phonetic' lang='en'>KOH-moh teh YAH-mahs</span></td>
+      </tr>
+      <tr data-q="how do you ask nicely? как вежливо попросить? kak vyezh-lee-va pa-pra-seet скажи «пожалуйста» ska-zhi pa-zhal-sta a shorter prompt: “say please.” قولي لو سمحتي poo-lee law sa-mah-tee a short prompt to a girl: “say please.” كيف منطلب بأدب؟ keef min-tlub b-a-dab ¿cómo se pide por favor? koh-moh seh pee-deh por fa-vor di por favor dee por fa-vor">
+        <th scope="row" class="col-en" data-label="English"><span class="english">How do you ask nicely?</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Как вежливо попросить?</span>
+        <span class='phonetic' lang='en'>kak VYEZH-lee-va pa-pra-SEET</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Скажи «пожалуйста»</span> <span class='phonetic-inline'>(ska-ZHI pa-ZHAL-sta)</span> <span class='comment'>— a shorter prompt: “Say please.”</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>قولي لو سمحتي</bdi></span>
+        <span class='phonetic' lang='en'>POO-lee law sa-MAH-tee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>كيف منطلب بأدب؟</bdi></span> <span class='phonetic-inline'>(keef min-TLUB b-A-dab)</span></span>
+        <span class='note'>A short prompt to a girl: “Say please.”</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¿Cómo se pide por favor?</span>
+        <span class='phonetic' lang='en'>KOH-moh seh PEE-deh por fa-VOR</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>Di por favor</span> <span class='phonetic-inline'>(dee por fa-VOR)</span></span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="clothes">
-      <h2><span>Clothes</span> <em>10</em></h2>
+    </details>
+    <details class="category" id="clothes">
+      <summary><span>Clothes</span> <em>15</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -2048,12 +2528,66 @@
         <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>chaqueta</span>
         <span class='phonetic' lang='en'>chah-KEH-tah</span></td>
       </tr>
+      <tr data-q="skirt юбка yoop-ka юбочка yoop-ach-ka جيبة jee-be تنورة tan-noo-ra falda fahl-dah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Skirt</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>юбка</span>
+        <span class='phonetic' lang='en'>YOOP-ka</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>юбочка</span> <span class='phonetic-inline'>(YOOP-ach-ka)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>جيبة</bdi></span>
+        <span class='phonetic' lang='en'>JEE-be</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>تنورة</bdi></span> <span class='phonetic-inline'>(tan-NOO-ra)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>falda</span>
+        <span class='phonetic' lang='en'>FAHL-dah</span></td>
+      </tr>
+      <tr data-q="glasses очки ach-kee очечки a-chech-kee taken as eyeglasses, because this sat with belt, bib, and apron. if you meant a drinking glass, the words are стакан (sta-kan), كاسة (kaa-se), and vaso (vah-soh). عوينات 3way-naat نظارات na-zaa-rat lentes len-tes gafas gah-fahs">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Glasses</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>очки</span>
+        <span class='phonetic' lang='en'>ach-KEE</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>очечки</span> <span class='phonetic-inline'>(A-chech-kee)</span></span>
+        <span class='note'>Taken as eyeglasses, because this sat with belt, bib, and apron. If you meant a drinking glass, the words are стакан (sta-KAN), كاسة (KAA-se), and vaso (VAH-soh).</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>عوينات</bdi></span>
+        <span class='phonetic' lang='en'>3way-NAAT</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>نظارات</bdi></span> <span class='phonetic-inline'>(na-ZAA-rat)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>lentes</span>
+        <span class='phonetic' lang='en'>LEN-tes</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>gafas</span> <span class='phonetic-inline'>(GAH-fahs)</span></span></td>
+      </tr>
+      <tr data-q="belt ремень rye-myen حزام h-zaam cinturón seen-too-rohn">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Belt</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>ремень</span>
+        <span class='phonetic' lang='en'>rye-MYEN</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>حزام</bdi></span>
+        <span class='phonetic' lang='en'>h-ZAAM</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>cinturón</span>
+        <span class='phonetic' lang='en'>seen-too-ROHN</span></td>
+      </tr>
+      <tr data-q="apron фартук far-took مريول mar-yool also used for a child’s smock or school pinafore. delantal deh-lan-tahl">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Apron</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>фартук</span>
+        <span class='phonetic' lang='en'>FAR-took</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>مريول</bdi></span>
+        <span class='phonetic' lang='en'>mar-YOOL</span>
+        <span class='note'>Also used for a child’s smock or school pinafore.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>delantal</span>
+        <span class='phonetic' lang='en'>deh-lan-TAHL</span></td>
+      </tr>
+      <tr data-q="bib слюнявчик slyu-nyaf-chik нагрудник nag-rood-nik مريلة ma-ree-le مريول الأكل mar-yool el-akl babero bah-beh-roh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Bib</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>слюнявчик</span>
+        <span class='phonetic' lang='en'>slyu-NYAF-chik</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>нагрудник</span> <span class='phonetic-inline'>(nag-ROOD-nik)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>مريلة</bdi></span>
+        <span class='phonetic' lang='en'>ma-REE-le</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>مريول الأكل</bdi></span> <span class='phonetic-inline'>(mar-YOOL el-AKL)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>babero</span>
+        <span class='phonetic' lang='en'>bah-BEH-roh</span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
-    <section class="category" id="actions">
-      <h2><span>Actions</span> <em>3</em></h2>
+    </details>
+    <details class="category" id="actions">
+      <summary><span>Actions</span> <em>8</em></summary>
       <div class="table-wrap">
       <table>
         <thead>
@@ -2102,17 +2636,506 @@
         <span class='phonetic' lang='en'>keh es-TAHS ah-SYEN-doh</span>
         <span class='variant'>Also: <span class='native-inline' lang='es'>¿Qué haces?</span> <span class='phonetic-inline'>(keh AH-ses)</span> <span class='comment'>— shorter, also very common</span></span></td>
       </tr>
+      <tr data-q="help помоги pa-ma-gee помоги мне pa-ma-gee mnye help me ساعدني saa-3id-nee مساعدة mu-saa-3a-de help, the noun ayúdame ah-yoo-dah-meh ayuda ah-yoo-dah help, the noun">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Help</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Помоги</span>
+        <span class='phonetic' lang='en'>pa-ma-GEE</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Помоги мне</span> <span class='phonetic-inline'>(pa-ma-GEE mnye)</span> <span class='comment'>— help me</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>ساعدني</bdi></span>
+        <span class='phonetic' lang='en'>saa-3ID-nee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>مساعدة</bdi></span> <span class='phonetic-inline'>(mu-SAA-3a-de)</span> <span class='comment'>— help, the noun</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Ayúdame</span>
+        <span class='phonetic' lang='en'>ah-YOO-dah-meh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>ayuda</span> <span class='phonetic-inline'>(ah-YOO-dah)</span> <span class='comment'>— help, the noun</span></span></td>
+      </tr>
+      <tr data-q="by yourself сама sa-ma feminine, to a girl. to a boy: сам (sam). also: сделай сама (sdyel-ai sa-ma), “do it yourself.” لحالكِ la-haal-ik said to a girl. to a boy: لحالك (la-haal-ak). إعملي لحالكِ i3-me-lee la-haal-ik do it yourself tú sola too soh-lah feminine. to a boy: tú solo (too soh-loh). hazlo tú sola ahs-lo too soh-lah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">By yourself</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Сама</span>
+        <span class='phonetic' lang='en'>sa-MA</span>
+        <span class='note'>Feminine, to a girl. To a boy: сам (sam). Also: Сделай сама (SDYEL-ai sa-MA), “do it yourself.”</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>لحالكِ</bdi></span>
+        <span class='phonetic' lang='en'>la-HAAL-ik</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>إعملي لحالكِ</bdi></span> <span class='phonetic-inline'>(i3-ME-lee la-HAAL-ik)</span> <span class='comment'>— do it yourself</span></span>
+        <span class='note'>Said to a girl. To a boy: لحالك (la-HAAL-ak).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>tú sola</span>
+        <span class='phonetic' lang='en'>too SOH-lah</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>Hazlo tú sola</span> <span class='phonetic-inline'>(AHS-lo too SOH-lah)</span></span>
+        <span class='note'>Feminine. To a boy: tú solo (too SOH-loh).</span></td>
+      </tr>
+      <tr data-q="put it back положи на место pa-la-zhi na myes-ta убери oo-be-ree put it away رجّعيه لمحله raj-3ee-hee la-ma-hal-lo said to a girl. حطّيه محله hat-tee-hee ma-hal-lo ponlo en su sitio pohn-lo en soo see-tyoh guárdalo gwar-dah-lo">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Put it back</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Положи на место</span>
+        <span class='phonetic' lang='en'>pa-la-ZHI na MYES-ta</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Убери</span> <span class='phonetic-inline'>(oo-be-REE)</span> <span class='comment'>— put it away</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>رجّعيه لمحله</bdi></span>
+        <span class='phonetic' lang='en'>raj-3EE-hee la-MA-hal-lo</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>حطّيه محله</bdi></span> <span class='phonetic-inline'>(HAT-tee-hee MA-hal-lo)</span></span>
+        <span class='note'>Said to a girl.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>Ponlo en su sitio</span>
+        <span class='phonetic' lang='en'>POHN-lo en soo SEE-tyoh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>Guárdalo</span> <span class='phonetic-inline'>(GWAR-dah-lo)</span></span></td>
+      </tr>
+      <tr data-q="stop стоп stop стой stoy وقفي wa&#x27;-fee said to a girl. to a boy: وقف (wa&#x27;-ef). بس bass ¡alto! ahl-toh ¡para! pah-rah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Stop</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Стоп</span>
+        <span class='phonetic' lang='en'>stop</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>Стой</span> <span class='phonetic-inline'>(stoy)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>وقفي</bdi></span>
+        <span class='phonetic' lang='en'>WA&#x27;-fee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بس</bdi></span> <span class='phonetic-inline'>(bass)</span></span>
+        <span class='note'>Said to a girl. To a boy: وقف (WA&#x27;-ef).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>¡Alto!</span>
+        <span class='phonetic' lang='en'>AHL-toh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>¡Para!</span> <span class='phonetic-inline'>(PAH-rah)</span></span></td>
+      </tr>
+      <tr data-q="all gone нету nye-too todd wrote the russian нету. it means “there isn’t any” or “none left,” which is close to, but not the same as, “all done.” ما في ma fee خلص، ما عاد في khe-les ma 3aad fee no hay noh ai se acabó seh ah-kah-bo">
+        <th scope="row" class="col-en" data-label="English"><span class="english">All gone</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>нету</span>
+        <span class='phonetic' lang='en'>NYE-too</span>
+        <span class='note'>Todd wrote the Russian нету. It means “there isn’t any” or “none left,” which is close to, but not the same as, “All done.”</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>ما في</bdi></span>
+        <span class='phonetic' lang='en'>ma FEE</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>خلص، ما عاد في</bdi></span> <span class='phonetic-inline'>(khe-LES ma 3AAD fee)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>no hay</span>
+        <span class='phonetic' lang='en'>noh ai</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>se acabó</span> <span class='phonetic-inline'>(seh ah-kah-BO)</span></span></td>
+      </tr>
         </tbody>
       </table>
       </div>
-    </section>
+    </details>
+    <details class="category" id="colors">
+      <summary><span>Colors</span> <em>9</em></summary>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="col-en">English</th>
+            <th scope="col" class="col-ru">Russian</th>
+            <th scope="col" class="col-ar">Arabic (Syrian)</th>
+            <th scope="col" class="col-es">Spanish</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr data-q="red красный kras-niy красная kras-na-ya feminine أحمر ah-mar حمرا ham-ra feminine rojo ro-hoh roja ro-hah feminine">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Red</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>красный</span>
+        <span class='phonetic' lang='en'>KRAS-niy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>красная</span> <span class='phonetic-inline'>(KRAS-na-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أحمر</bdi></span>
+        <span class='phonetic' lang='en'>AH-mar</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>حمرا</bdi></span> <span class='phonetic-inline'>(HAM-ra)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>rojo</span>
+        <span class='phonetic' lang='en'>RO-hoh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>roja</span> <span class='phonetic-inline'>(RO-hah)</span> <span class='comment'>— feminine</span></span></td>
+      </tr>
+      <tr data-q="yellow жёлтый zhyol-tiy жёлтая zhyol-ta-ya feminine أصفر as-far صفرا saf-ra feminine amarillo ah-mah-ree-yoh amarilla ah-mah-ree-yah feminine">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Yellow</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>жёлтый</span>
+        <span class='phonetic' lang='en'>ZHYOL-tiy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>жёлтая</span> <span class='phonetic-inline'>(ZHYOL-ta-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أصفر</bdi></span>
+        <span class='phonetic' lang='en'>AS-far</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>صفرا</bdi></span> <span class='phonetic-inline'>(SAF-ra)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>amarillo</span>
+        <span class='phonetic' lang='en'>ah-mah-REE-yoh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>amarilla</span> <span class='phonetic-inline'>(ah-mah-REE-yah)</span> <span class='comment'>— feminine</span></span></td>
+      </tr>
+      <tr data-q="blue синий see-neey синяя see-nee-ya feminine голубой (ga-lu-boy) is used for a light or sky blue. أزرق az-ra&#x27; زرقا zar-&#x27;a feminine azul ah-sool">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Blue</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>синий</span>
+        <span class='phonetic' lang='en'>SEE-neey</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>синяя</span> <span class='phonetic-inline'>(SEE-nee-ya)</span> <span class='comment'>— feminine</span></span>
+        <span class='note'>Голубой (ga-lu-BOY) is used for a light or sky blue.</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أزرق</bdi></span>
+        <span class='phonetic' lang='en'>AZ-ra&#x27;</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>زرقا</bdi></span> <span class='phonetic-inline'>(ZAR-&#x27;a)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>azul</span>
+        <span class='phonetic' lang='en'>ah-SOOL</span></td>
+      </tr>
+      <tr data-q="green зелёный ze-lyo-niy зелёная ze-lyo-na-ya feminine أخضر akh-dar خضرا khad-ra feminine verde ver-deh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Green</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>зелёный</span>
+        <span class='phonetic' lang='en'>ze-LYO-niy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>зелёная</span> <span class='phonetic-inline'>(ze-LYO-na-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أخضر</bdi></span>
+        <span class='phonetic' lang='en'>AKH-dar</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>خضرا</bdi></span> <span class='phonetic-inline'>(KHAD-ra)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>verde</span>
+        <span class='phonetic' lang='en'>VER-deh</span></td>
+      </tr>
+      <tr data-q="grey серый sye-riy серая sye-ra-ya feminine رمادي r-maa-dee رصاصي r-saa-see also used in the levant gris grees">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Grey</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>серый</span>
+        <span class='phonetic' lang='en'>SYE-riy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>серая</span> <span class='phonetic-inline'>(SYE-ra-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>رمادي</bdi></span>
+        <span class='phonetic' lang='en'>r-MAA-dee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>رصاصي</bdi></span> <span class='phonetic-inline'>(r-saa-SEE)</span> <span class='comment'>— also used in the Levant</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>gris</span>
+        <span class='phonetic' lang='en'>grees</span></td>
+      </tr>
+      <tr data-q="black чёрный chyor-niy чёрная chyor-na-ya feminine أسود a-swad سودا so-da feminine negro neh-groh negra neh-grah feminine">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Black</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>чёрный</span>
+        <span class='phonetic' lang='en'>CHYOR-niy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>чёрная</span> <span class='phonetic-inline'>(CHYOR-na-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أسود</bdi></span>
+        <span class='phonetic' lang='en'>A-swad</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>سودا</bdi></span> <span class='phonetic-inline'>(SO-da)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>negro</span>
+        <span class='phonetic' lang='en'>NEH-groh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>negra</span> <span class='phonetic-inline'>(NEH-grah)</span> <span class='comment'>— feminine</span></span></td>
+      </tr>
+      <tr data-q="pink розовый ro-za-viy розовая ro-za-va-ya feminine زهري zah-ri وردي war-dee also used rosa ro-sah rosado ro-sah-doh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Pink</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>розовый</span>
+        <span class='phonetic' lang='en'>RO-za-viy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>розовая</span> <span class='phonetic-inline'>(RO-za-va-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>زهري</bdi></span>
+        <span class='phonetic' lang='en'>ZAH-ri</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>وردي</bdi></span> <span class='phonetic-inline'>(WAR-dee)</span> <span class='comment'>— also used</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>rosa</span>
+        <span class='phonetic' lang='en'>RO-sah</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>rosado</span> <span class='phonetic-inline'>(ro-SAH-doh)</span></span></td>
+      </tr>
+      <tr data-q="purple фиолетовый fee-a-lye-ta-viy фиолетовая fee-a-lye-ta-va-ya feminine موف moov the everyday levantine word. msa is بنفسجي (ba-naf-sa-jee). morado mo-rah-doh púrpura poor-poo-rah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Purple</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>фиолетовый</span>
+        <span class='phonetic' lang='en'>fee-a-LYE-ta-viy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>фиолетовая</span> <span class='phonetic-inline'>(fee-a-LYE-ta-va-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>موف</bdi></span>
+        <span class='phonetic' lang='en'>moov</span>
+        <span class='note'>The everyday Levantine word. MSA is بنفسجي (ba-naf-SA-jee).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>morado</span>
+        <span class='phonetic' lang='en'>mo-RAH-doh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>púrpura</span> <span class='phonetic-inline'>(POOR-poo-rah)</span></span></td>
+      </tr>
+      <tr data-q="white белый bye-liy белая bye-la-ya feminine أبيض ab-yad بيضا bay-da feminine blanco blahn-koh blanca blahn-kah feminine">
+        <th scope="row" class="col-en" data-label="English"><span class="english">White</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>белый</span>
+        <span class='phonetic' lang='en'>BYE-liy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>белая</span> <span class='phonetic-inline'>(BYE-la-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أبيض</bdi></span>
+        <span class='phonetic' lang='en'>AB-yad</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بيضا</bdi></span> <span class='phonetic-inline'>(BAY-da)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>blanco</span>
+        <span class='phonetic' lang='en'>BLAHN-koh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>blanca</span> <span class='phonetic-inline'>(BLAHN-kah)</span> <span class='comment'>— feminine</span></span></td>
+      </tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+    <details class="category" id="tableware">
+      <summary><span>Tableware</span> <em>5</em></summary>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="col-en">English</th>
+            <th scope="col" class="col-ru">Russian</th>
+            <th scope="col" class="col-ar">Arabic (Syrian)</th>
+            <th scope="col" class="col-es">Spanish</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr data-q="fork вилка veel-ka شوكة shaw-ke tenedor teh-neh-dor">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Fork</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>вилка</span>
+        <span class='phonetic' lang='en'>VEEL-ka</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>شوكة</bdi></span>
+        <span class='phonetic' lang='en'>SHAW-ke</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>tenedor</span>
+        <span class='phonetic' lang='en'>teh-neh-DOR</span></td>
+      </tr>
+      <tr data-q="spoon ложка losh-ka ложечка lo-zhech-ka خاشوقة kha-shoo-&#x27;a ملعقة mla3-&#x27;a خاشوقة is the everyday syrian word. cuchara koo-chah-rah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Spoon</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>ложка</span>
+        <span class='phonetic' lang='en'>LOSH-ka</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>ложечка</span> <span class='phonetic-inline'>(LO-zhech-ka)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>خاشوقة</bdi></span>
+        <span class='phonetic' lang='en'>kha-SHOO-&#x27;a</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>ملعقة</bdi></span> <span class='phonetic-inline'>(MLA3-&#x27;a)</span></span>
+        <span class='note'>خاشوقة is the everyday Syrian word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>cuchara</span>
+        <span class='phonetic' lang='en'>koo-CHAH-rah</span></td>
+      </tr>
+      <tr data-q="plate тарелка ta-ryel-ka тарелочка ta-ryel-ach-ka صحن sahn صحنة sah-ne plato plah-toh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Plate</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>тарелка</span>
+        <span class='phonetic' lang='en'>ta-RYEL-ka</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>тарелочка</span> <span class='phonetic-inline'>(ta-RYEL-ach-ka)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>صحن</bdi></span>
+        <span class='phonetic' lang='en'>sahn</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>صحنة</bdi></span> <span class='phonetic-inline'>(SAH-ne)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>plato</span>
+        <span class='phonetic' lang='en'>PLAH-toh</span></td>
+      </tr>
+      <tr data-q="bowl миска mees-ka زبدية zab-dee-ye tazón tah-sohn cuenco kwen-koh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Bowl</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>миска</span>
+        <span class='phonetic' lang='en'>MEES-ka</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>زبدية</bdi></span>
+        <span class='phonetic' lang='en'>zab-DEE-ye</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>tazón</span>
+        <span class='phonetic' lang='en'>tah-SOHN</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>cuenco</span> <span class='phonetic-inline'>(KWEN-koh)</span></span></td>
+      </tr>
+      <tr data-q="cup чашка chash-ka кружка kroosh-ka a mug كاسة kaa-se كوب koob كاسة is the everyday syrian word. a drinking glass is often the same word. taza tah-sah vaso vah-soh a drinking glass">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Cup</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>чашка</span>
+        <span class='phonetic' lang='en'>CHASH-ka</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>кружка</span> <span class='phonetic-inline'>(KROOSH-ka)</span> <span class='comment'>— a mug</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>كاسة</bdi></span>
+        <span class='phonetic' lang='en'>KAA-se</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>كوب</bdi></span> <span class='phonetic-inline'>(koob)</span></span>
+        <span class='note'>كاسة is the everyday Syrian word. A drinking glass is often the same word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>taza</span>
+        <span class='phonetic' lang='en'>TAH-sah</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>vaso</span> <span class='phonetic-inline'>(VAH-soh)</span> <span class='comment'>— a drinking glass</span></span></td>
+      </tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+    <details class="category" id="furniture">
+      <summary><span>Furniture</span> <em>2</em></summary>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="col-en">English</th>
+            <th scope="col" class="col-ru">Russian</th>
+            <th scope="col" class="col-ar">Arabic (Syrian)</th>
+            <th scope="col" class="col-es">Spanish</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr data-q="table стол stol столик sto-leek طربيزة tar-bee-ze طاولة taa-we-le طربيزة is the everyday syrian word. mesa meh-sah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Table</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>стол</span>
+        <span class='phonetic' lang='en'>stol</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>столик</span> <span class='phonetic-inline'>(STO-leek)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>طربيزة</bdi></span>
+        <span class='phonetic' lang='en'>tar-BEE-ze</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>طاولة</bdi></span> <span class='phonetic-inline'>(TAA-we-le)</span></span>
+        <span class='note'>طربيزة is the everyday Syrian word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>mesa</span>
+        <span class='phonetic' lang='en'>MEH-sah</span></td>
+      </tr>
+      <tr data-q="chair стул stool стульчик stool-chik كرسي kir-see silla see-yah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Chair</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>стул</span>
+        <span class='phonetic' lang='en'>stool</span>
+        <span class='variant'>Toddler: <span class='native-inline' lang='ru'>стульчик</span> <span class='phonetic-inline'>(STOOL-chik)</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>كرسي</bdi></span>
+        <span class='phonetic' lang='en'>KIR-see</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>silla</span>
+        <span class='phonetic' lang='en'>SEE-yah</span></td>
+      </tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+    <details class="category" id="descriptions">
+      <summary><span>Descriptions</span> <em>14</em></summary>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="col-en">English</th>
+            <th scope="col" class="col-ru">Russian</th>
+            <th scope="col" class="col-ar">Arabic (Syrian)</th>
+            <th scope="col" class="col-es">Spanish</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr data-q="hot горячо ga-rya-cho горячий ga-rya-chiy a hot thing todd noted three uses: touch, taste, and outside. for weather, use жарко (zhar-ka), “it’s hot out.” for spicy food, острый (os-triy). سخن sa-khan حار haar spicy, or very hot for weather, syrian speech often uses شوب (shoob): في شوب, “it’s hot out.” ساخن saa-khin caliente kah-lyen-teh hace calor ah-seh kah-lor the weather is hot spicy food is picante (pee-kahn-teh).">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Hot</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>горячо</span>
+        <span class='phonetic' lang='en'>ga-rya-CHO</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>горячий</span> <span class='phonetic-inline'>(ga-RYA-chiy)</span> <span class='comment'>— a hot thing</span></span>
+        <span class='note'>Todd noted three uses: touch, taste, and outside. For weather, use жарко (ZHAR-ka), “it’s hot out.” For spicy food, острый (OS-triy).</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>سخن</bdi></span>
+        <span class='phonetic' lang='en'>SA-khan</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>حار</bdi></span> <span class='phonetic-inline'>(haar)</span> <span class='comment'>— spicy, or very hot</span></span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>ساخن</bdi></span> <span class='phonetic-inline'>(SAA-khin)</span></span>
+        <span class='note'>For weather, Syrian speech often uses شوب (shoob): في شوب, “it’s hot out.”</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>caliente</span>
+        <span class='phonetic' lang='en'>kah-LYEN-teh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>hace calor</span> <span class='phonetic-inline'>(AH-seh kah-LOR)</span> <span class='comment'>— the weather is hot</span></span>
+        <span class='note'>Spicy food is picante (pee-KAHN-teh).</span></td>
+      </tr>
+      <tr data-q="cold холодно kho-lad-na холодный kha-lod-niy a cold thing the same family of words covers touch, taste, and weather. “i’m cold” is мне холодно (mnye kho-lad-na). بارد ba-red بردانة bar-daa-ne said of a girl who feels cold for weather: في برد (fee bard), “it’s cold out.” frío free-oh hace frío ah-seh free-oh the weather is cold “i’m cold” is tengo frío (teng-go free-oh).">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Cold</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>холодно</span>
+        <span class='phonetic' lang='en'>KHO-lad-na</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>холодный</span> <span class='phonetic-inline'>(kha-LOD-niy)</span> <span class='comment'>— a cold thing</span></span>
+        <span class='note'>The same family of words covers touch, taste, and weather. “I’m cold” is мне холодно (mnye KHO-lad-na).</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>بارد</bdi></span>
+        <span class='phonetic' lang='en'>BA-red</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بردانة</bdi></span> <span class='phonetic-inline'>(bar-DAA-ne)</span> <span class='comment'>— said of a girl who feels cold</span></span>
+        <span class='note'>For weather: في برد (fee bard), “it’s cold out.”</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>frío</span>
+        <span class='phonetic' lang='en'>FREE-oh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>hace frío</span> <span class='phonetic-inline'>(AH-seh FREE-oh)</span> <span class='comment'>— the weather is cold</span></span>
+        <span class='note'>“I’m cold” is tengo frío (TENG-go FREE-oh).</span></td>
+      </tr>
+      <tr data-q="soft мягкий myakh-keey мягкая myakh-ka-ya feminine ناعم naa-3em ناعمة naa-3-me feminine suave swah-veh blando blahn-doh soft, not firm">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Soft</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>мягкий</span>
+        <span class='phonetic' lang='en'>MYAKH-keey</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>мягкая</span> <span class='phonetic-inline'>(MYAKH-ka-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>ناعم</bdi></span>
+        <span class='phonetic' lang='en'>NAA-3em</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>ناعمة</bdi></span> <span class='phonetic-inline'>(NAA-3-me)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>suave</span>
+        <span class='phonetic' lang='en'>SWAH-veh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>blando</span> <span class='phonetic-inline'>(BLAHN-doh)</span> <span class='comment'>— soft, not firm</span></span></td>
+      </tr>
+      <tr data-q="hard твёрдый tvyor-diy твёрдая tvyor-da-ya feminine жёсткий (zhos-keey) is also used, especially for a stiff or rough feel. قاسي &#x27;aa-see جامد jaa-med firm or hard, very common in levantine speech duro doo-roh dura doo-rah feminine">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Hard</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>твёрдый</span>
+        <span class='phonetic' lang='en'>TVYOR-diy</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>твёрдая</span> <span class='phonetic-inline'>(TVYOR-da-ya)</span> <span class='comment'>— feminine</span></span>
+        <span class='note'>Жёсткий (ZHOS-keey) is also used, especially for a stiff or rough feel.</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>قاسي</bdi></span>
+        <span class='phonetic' lang='en'>&#x27;AA-see</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>جامد</bdi></span> <span class='phonetic-inline'>(JAA-med)</span> <span class='comment'>— firm or hard, very common in Levantine speech</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>duro</span>
+        <span class='phonetic' lang='en'>DOO-roh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>dura</span> <span class='phonetic-inline'>(DOO-rah)</span> <span class='comment'>— feminine</span></span></td>
+      </tr>
+      <tr data-q="quiet тихо tee-kha тише tee-she quieter! a gentle hush سكتي sak-tee said to a girl: “be quiet.” a gentle hush is هسّ (hess). بهدوء b-hu-doo quietly silencio see-len-syoh más bajito mahs ba-hee-toh a little quieter">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Quiet</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>тихо</span>
+        <span class='phonetic' lang='en'>TEE-kha</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>тише</span> <span class='phonetic-inline'>(TEE-she)</span> <span class='comment'>— quieter! a gentle hush</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>سكتي</bdi></span>
+        <span class='phonetic' lang='en'>SAK-tee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بهدوء</bdi></span> <span class='phonetic-inline'>(b-hu-DOO)</span> <span class='comment'>— quietly</span></span>
+        <span class='note'>Said to a girl: “be quiet.” A gentle hush is هسّ (hess).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>silencio</span>
+        <span class='phonetic' lang='en'>see-LEN-syoh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>más bajito</span> <span class='phonetic-inline'>(mahs ba-HEE-toh)</span> <span class='comment'>— a little quieter</span></span></td>
+      </tr>
+      <tr data-q="loud громко grom-ka عالي 3aa-lee بصوت عالي b-sowt 3aa-lee fuerte fwer-teh en voz alta en vohs ahl-tah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Loud</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>громко</span>
+        <span class='phonetic' lang='en'>GROM-ka</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>عالي</bdi></span>
+        <span class='phonetic' lang='en'>3AA-lee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بصوت عالي</bdi></span> <span class='phonetic-inline'>(b-SOWT 3AA-lee)</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>fuerte</span>
+        <span class='phonetic' lang='en'>FWER-teh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>en voz alta</span> <span class='phonetic-inline'>(en vohs AHL-tah)</span></span></td>
+      </tr>
+      <tr data-q="big большой bal-shoy большая bal-sha-ya feminine كبير ke-beer كبيرة ke-bee-re feminine grande grahn-deh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Big</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>большой</span>
+        <span class='phonetic' lang='en'>bal-SHOY</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>большая</span> <span class='phonetic-inline'>(bal-SHA-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>كبير</bdi></span>
+        <span class='phonetic' lang='en'>ke-BEER</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>كبيرة</bdi></span> <span class='phonetic-inline'>(ke-BEE-re)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>grande</span>
+        <span class='phonetic' lang='en'>GRAHN-deh</span></td>
+      </tr>
+      <tr data-q="small маленький ma-len-keey маленькая ma-len-ka-ya feminine صغير z-gheer صغيرة z-ghee-re feminine pequeño peh-keh-nyoh pequeña peh-keh-nyah feminine">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Small</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>маленький</span>
+        <span class='phonetic' lang='en'>MA-len-keey</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>маленькая</span> <span class='phonetic-inline'>(MA-len-ka-ya)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>صغير</bdi></span>
+        <span class='phonetic' lang='en'>z-GHEER</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>صغيرة</bdi></span> <span class='phonetic-inline'>(z-GHEE-re)</span> <span class='comment'>— feminine</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>pequeño</span>
+        <span class='phonetic' lang='en'>peh-KEH-nyoh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>pequeña</span> <span class='phonetic-inline'>(peh-KEH-nyah)</span> <span class='comment'>— feminine</span></span></td>
+      </tr>
+      <tr data-q="gentle нежно nyezh-na осторожно as-ta-rozh-na carefully / gently هوني ho-nee a very syrian way to say “easy, gently.” also: بهدوء (b-hu-doo). بهدوء b-hu-doo despacio des-pah-syoh con cuidado kon kwee-dah-doh">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Gentle</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>нежно</span>
+        <span class='phonetic' lang='en'>NYEZH-na</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>осторожно</span> <span class='phonetic-inline'>(as-ta-ROZH-na)</span> <span class='comment'>— carefully / gently</span></span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>هوني</bdi></span>
+        <span class='phonetic' lang='en'>HO-nee</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>بهدوء</bdi></span> <span class='phonetic-inline'>(b-hu-DOO)</span></span>
+        <span class='note'>A very Syrian way to say “easy, gently.” Also: بهدوء (b-hu-DOO).</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>despacio</span>
+        <span class='phonetic' lang='en'>des-PAH-syoh</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>con cuidado</span> <span class='phonetic-inline'>(kon kwee-DAH-doh)</span></span></td>
+      </tr>
+      <tr data-q="better лучше looch-she أحسن ah-san mejor meh-hor">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Better</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>лучше</span>
+        <span class='phonetic' lang='en'>LOOCH-she</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أحسن</bdi></span>
+        <span class='phonetic' lang='en'>AH-san</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>mejor</span>
+        <span class='phonetic' lang='en'>meh-HOR</span></td>
+      </tr>
+      <tr data-q="here здесь zdyes вот vot here it is, when offering something сюда (syu-da) means “to here / come here.” هون hoon هنا hu-na هون is the everyday syrian word. aquí ah-kee acá ah-kah">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Here</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>здесь</span>
+        <span class='phonetic' lang='en'>zdyes</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ru'>вот</span> <span class='phonetic-inline'>(vot)</span> <span class='comment'>— here it is, when offering something</span></span>
+        <span class='note'>Сюда (syu-DA) means “to here / come here.”</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>هون</bdi></span>
+        <span class='phonetic' lang='en'>hoon</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>هنا</bdi></span> <span class='phonetic-inline'>(hu-NA)</span></span>
+        <span class='note'>هون is the everyday Syrian word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>aquí</span>
+        <span class='phonetic' lang='en'>ah-KEE</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>acá</span> <span class='phonetic-inline'>(ah-KAH)</span></span></td>
+      </tr>
+      <tr data-q="there там tam туда (tu-da) means “to there.” هونيك ho-neek هناك hu-naak هونيك is the everyday syrian word. ahí ah-ee allí ah-yee">
+        <th scope="row" class="col-en" data-label="English"><span class="english">There</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>там</span>
+        <span class='phonetic' lang='en'>tam</span>
+        <span class='note'>Туда (tu-DA) means “to there.”</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>هونيك</bdi></span>
+        <span class='phonetic' lang='en'>ho-NEEK</span>
+        <span class='msa'>MSA: <span class='native-inline' lang='ar'><bdi dir='rtl'>هناك</bdi></span> <span class='phonetic-inline'>(hu-NAAK)</span></span>
+        <span class='note'>هونيك is the everyday Syrian word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>ahí</span>
+        <span class='phonetic' lang='en'>ah-EE</span>
+        <span class='variant'>Also: <span class='native-inline' lang='es'>allí</span> <span class='phonetic-inline'>(ah-YEE)</span></span></td>
+      </tr>
+      <tr data-q="more ещё ye-shcho كمان ka-maan زيادة zyaa-de كمان is the everyday syrian word. más mahs">
+        <th scope="row" class="col-en" data-label="English"><span class="english">More</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>ещё</span>
+        <span class='phonetic' lang='en'>ye-SHCHO</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>كمان</bdi></span>
+        <span class='phonetic' lang='en'>ka-MAAN</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>زيادة</bdi></span> <span class='phonetic-inline'>(zyaa-de)</span></span>
+        <span class='note'>كمان is the everyday Syrian word.</span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>más</span>
+        <span class='phonetic' lang='en'>mahs</span></td>
+      </tr>
+      <tr data-q="less меньше myen-she أقل a-&#x27;all شوي shway a little menos meh-nohs">
+        <th scope="row" class="col-en" data-label="English"><span class="english">Less</span></th>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>меньше</span>
+        <span class='phonetic' lang='en'>MYEN-she</span></td>
+        <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>أقل</bdi></span>
+        <span class='phonetic' lang='en'>A-&#x27;all</span>
+        <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>شوي</bdi></span> <span class='phonetic-inline'>(shway)</span> <span class='comment'>— a little</span></span></td>
+        <td class="col-es" data-label="Spanish" lang="es"><span class='native' lang='es'>menos</span>
+        <span class='phonetic' lang='en'>MEH-nohs</span></td>
+      </tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
 
     <footer>
-      <p class="show-vera">For sitters of Vera · 116 phrases · English, Russian, and Spanish · Text only</p>
-      <p class="show-zara">For sitters of Zara · 116 phrases · English, Arabic (Syrian), and Spanish · Text only</p>
-      <p class="show-all">For sitters of Vera and Zara · 116 phrases · English, Russian, Arabic (Syrian), and Spanish · Text only</p>
+      <p class="show-vera">For sitters of Vera · 193 phrases · English, Russian, and Spanish · Text only</p>
+      <p class="show-zara">For sitters of Zara · 193 phrases · English, Arabic (Syrian), and Spanish · Text only</p>
+      <p class="show-all">For sitters of Vera and Zara · 193 phrases · English, Russian, Arabic (Syrian), and Spanish · Text only</p>
     </footer>
   </div>
+  <a href="#top" class="to-top" id="to-top">Back to top</a>
   <script>
 
     (function () {
@@ -2182,20 +3205,88 @@
         if (fromH) setChild(fromH, false);
       });
 
+      function allDetails() {
+        return Array.prototype.slice.call(document.querySelectorAll("details.category"));
+      }
+      function setAllOpen(open) {
+        allDetails().forEach(function (d) { d.open = open; });
+      }
+      function openCategory(id) {
+        var el = document.getElementById(id);
+        if (el && el.tagName && el.tagName.toLowerCase() === "details") {
+          el.open = true;
+          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(true); }
+        }
+      }
+
+      var expandBtn = document.getElementById("expand-all");
+      var collapseBtn = document.getElementById("collapse-all");
+      if (expandBtn) expandBtn.addEventListener("click", function () { setAllOpen(true); });
+      if (collapseBtn) collapseBtn.addEventListener("click", function () { setAllOpen(false); });
+
+      document.querySelectorAll("nav.toc a").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          var href = a.getAttribute("href") || "";
+          var id = href.charAt(0) === "#" ? href.slice(1) : "";
+          if (!id || normalize(id)) return;
+          ev.preventDefault();
+          openCategory(id);
+          try {
+            var url = new URL(location.href);
+            url.hash = id;
+            history.replaceState({ child: current() }, "", url.pathname + url.search + url.hash);
+          } catch (e) {}
+        });
+      });
+
+      // Open a category if the URL names one (and it is not a child name).
+      var hashId = (location.hash || "").replace(/^#/, "");
+      if (hashId && !normalize(hashId)) openCategory(hashId);
+      try {
+        var openParam = new URLSearchParams(location.search).get("open");
+        if (openParam) {
+          if (openParam === "all") setAllOpen(true);
+          else openCategory(openParam);
+        }
+        if (new URLSearchParams(location.search).get("print") === "1") setAllOpen(true);
+      } catch (e) {}
+
+      window.addEventListener("beforeprint", function () { setAllOpen(true); });
+
+      var toTop = document.getElementById("to-top");
+      if (toTop) {
+        var toggleTop = function () {
+          if (window.scrollY > 280) toTop.classList.add("is-visible");
+          else toTop.classList.remove("is-visible");
+        };
+        window.addEventListener("scroll", toggleTop, { passive: true });
+        toggleTop();
+        toTop.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+        });
+      }
+
       var input = document.getElementById("q");
       var empty = document.getElementById("empty");
       if (!input) return;
       input.addEventListener("input", function () {
         var q = (input.value || "").trim().toLowerCase();
         var shown = 0;
-        document.querySelectorAll("section.category").forEach(function (sec) {
+        allDetails().forEach(function (sec) {
           var n = 0;
           sec.querySelectorAll("tbody tr").forEach(function (row) {
             var ok = !q || (row.getAttribute("data-q") || "").indexOf(q) !== -1;
             row.style.display = ok ? "" : "none";
             if (ok) n++;
           });
-          sec.style.display = n ? "" : "none";
+          if (!q) {
+            sec.style.display = "";
+            // Leave open/closed state alone when the box is cleared.
+          } else {
+            sec.style.display = n ? "" : "none";
+            if (n) sec.open = true;
+          }
           shown += n;
         });
         empty.style.display = shown ? "none" : "block";

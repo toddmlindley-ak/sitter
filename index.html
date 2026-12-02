@@ -309,10 +309,19 @@
       color: var(--alert);
       font-weight: 700;
     }
+    footer .top {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="top">
     <a class="banner-911" href="tel:911">
       <strong>If this is an emergency, call 911 first</strong>
       <span>Then call Papa or Mama</span>
@@ -465,6 +474,46 @@
       </article>
       </div>
     </section>
+    <section class="card" id="poison">
+      <h2>Poison control</h2>
+      <div class="people">
+        
+      <article class="person">
+        <div class="who">
+          <div class="role">Poison control</div>
+          <div class="name">Alaska Poison Control</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+18002221222">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (800) 222-1222</span>
+          </a>
+          
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="card" id="priest">
+      <h2>Priest</h2>
+      <div class="people">
+        
+      <article class="person">
+        <div class="who">
+          <div class="role">Priest</div>
+          <div class="name">Fr. James Moore</div>
+          
+        </div>
+        <div class="calls">
+          <a class="call" href="tel:+15202719089">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+            <span>+1 (520) 271-9089</span>
+          </a>
+          
+        </div>
+      </article>
+      </div>
+    </section>
     
     <section class="card" id="dietary">
       <h2>Dietary restrictions</h2>
@@ -477,9 +526,10 @@
       <ol class="schedule"><li><time>6:30 AM</time><span>Wake-up</span></li><li><time>7:30 AM</time><span>Breakfast</span></li><li><time>9:30 AM</time><span>1st nap</span></li><li><time>11:30 AM</time><span>Wake-up</span></li><li><time>12:00 PM</time><span>Lunch</span></li><li><time>2:30 PM</time><span>2nd nap</span></li><li><time>4:30 PM</time><span>Wake-up</span></li><li><time>6:00 PM</time><span>Dinner</span></li><li><time>7:00 PM</time><span>Bath time</span></li><li><time>7:30 PM</time><span>Bedtime</span></li></ol>
     </section>
 
-    <footer>
+    <footer id="footer">
       <p><a href="language.html?child=vera">Language guide</a> · <a href="language-vera.pdf">Printable phrases (PDF)</a> · <a href="fridge-card.pdf">Fridge card (PDF)</a></p>
       <p class="again"><a href="tel:911" class="again">In an emergency, call 911 first.</a></p>
+      <p><a class="top" href="#top">Back to top</a></p>
     </footer>
   </div>
 </body>
