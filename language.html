@@ -89,7 +89,20 @@
       background: linear-gradient(90deg, transparent, var(--gold));
     }
     .ornament:after { background: linear-gradient(90deg, var(--gold), transparent); }
-    .ornament span { font-size: 13px; letter-spacing: 0; line-height: 1; }
+    .cross {
+      width: 12px;
+      height: 20px;
+      position: relative;
+      flex: none;
+    }
+    .cross:before, .cross:after {
+      content: "";
+      position: absolute;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+    .cross:before { width: 2px; height: 16px; left: 5px; top: 0; }
+    .cross:after { width: 10px; height: 2px; left: 1px; top: 5px; }
     h1 {
       font-family: "Playfair Display", "Palatino Linotype", Palatino, serif;
       font-weight: 600;
@@ -336,28 +349,45 @@
       color: var(--muted);
     }
     details.category .table-wrap { padding-top: 8px; }
-    .to-top {
+    .to-top-wrap {
       position: fixed;
       right: 16px;
       bottom: 16px;
       z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .to-top, .to-card-float {
       display: none;
       align-items: center;
       justify-content: center;
       padding: 10px 14px;
       border-radius: 999px;
-      background: var(--navy);
-      color: var(--cream);
       text-decoration: none;
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       box-shadow: 0 4px 16px rgba(7,19,30,0.28);
+    }
+    .to-top {
+      background: var(--navy);
+      color: var(--cream);
       border: 1px solid rgba(201,168,76,0.55);
     }
-    .to-top.is-visible { display: inline-flex; }
+    .to-top.is-visible, .to-card-float.is-visible { display: inline-flex; }
     .to-top:hover { background: #16344a; color: var(--gold-light); }
+    .btn-back-card {
+      gap: 6px;
+    }
+    .header-back {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 12px;
+    }
+
     .table-wrap { width: 100%; overflow-x: auto; }
     table {
       width: 100%;
@@ -520,7 +550,7 @@
       :root { --cream: #fff; }
       body { background: #fff; }
       .page { max-width: none; padding: 0; }
-      .toolbar, .search, .btn, nav.toc, .cat-tools, .empty-msg, .child-switch, .to-top { display: none !important; }
+      .toolbar, .search, .btn, nav.toc, .cat-tools, .empty-msg, .child-switch, .to-top, .to-top-wrap, .header-back, .btn-back-card { display: none !important; }
       .key {
         break-inside: avoid;
         border: 1px solid #C9A84C;
@@ -603,7 +633,7 @@
 <body>
   <div class="page" id="top">
     <header class="hero">
-      <div class="ornament" aria-hidden="true"><span>✝</span></div>
+      <div class="ornament"><span class="cross" aria-hidden="true"></span></div>
       <h1>Language Guide for Sitters</h1>
       <div class="child-switch" role="tablist" aria-label="Choose the child">
         <button type="button" role="tab" id="btn-vera" data-child="vera" aria-selected="true" aria-controls="guide">
@@ -621,6 +651,9 @@
       <p class="intro show-vera">A text-only phrase chart for anyone sitting with Vera. She is a toddler learning to talk, and may speak or understand English, Russian, or Spanish. Use the phonetic spelling to say a word and to recognize it if she says it — the syllable in CAPS is the one to stress.</p>
       <p class="intro show-zara">A text-only phrase chart for anyone sitting with Zara. She is a toddler learning to talk, and may speak or understand English, Arabic (Syrian), or Spanish. Use the phonetic spelling to say a word and to recognize it if she says it — the syllable in CAPS is the one to stress. Arabic is written the way it is spoken in Syria (Levantine). A Modern Standard Arabic (MSA) form is noted only when it is quite different; the family can fine-tune this later.</p>
       <p class="intro show-all">A text-only phrase chart for anyone sitting with Vera and Zara. Both are little girls, toddlers learning to talk, and may speak or understand English, Russian, Arabic (Syrian), or Spanish. Use the phonetic spelling to say a word and to recognize it if a child says it — the syllable in CAPS is the one to stress. Arabic is written the way it is spoken in Syria (Levantine). A Modern Standard Arabic (MSA) form is noted only when it is quite different; the family can fine-tune this later.</p>
+      <div class="header-back">
+        <a class="btn btn-back-card" href="index.html">Back to Vera’s card</a>
+      </div>
     </header>
 
     <div class="toolbar" id="guide">
@@ -1374,12 +1407,10 @@
         <span class='phonetic' lang='en'>ah-DYOHS</span>
         <span class='variant'>Also: <span class='native-inline' lang='es'>Chao</span> <span class='phonetic-inline'>(chow)</span></span></td>
       </tr>
-      <tr data-q="good job умница oom-nee-tsa the usual praise for a girl. for a boy: молодец (ma-la-dyets). молодец ma-la-dyets شاطرة shaat-ra said to a girl. to a boy: شاطر (shaa-ter). برافو bra-vo ¡muy bien! mwee byen ¡buen trabajo! bwen tra-bah-hoh">
+      <tr data-q="good job молодец ma-la-dyets شاطرة shaat-ra said to a girl. to a boy: شاطر (shaa-ter). برافو bra-vo ¡muy bien! mwee byen ¡buen trabajo! bwen tra-bah-hoh">
         <th scope="row" class="col-en" data-label="English"><span class="english">Good job</span></th>
-        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>Умница</span>
-        <span class='phonetic' lang='en'>OOM-nee-tsa</span>
-        <span class='variant'>Also: <span class='native-inline' lang='ru'>Молодец</span> <span class='phonetic-inline'>(ma-la-DYETS)</span></span>
-        <span class='note'>The usual praise for a girl. For a boy: молодец (ma-la-DYETS).</span></td>
+        <td class="col-ru" data-label="Russian" lang="ru"><span class='native' lang='ru'>молодец</span>
+        <span class='phonetic' lang='en'>ma-la-DYETS</span></td>
         <td class="col-ar ar-col" data-label="Arabic (Syrian)"><span class='native' lang='ar'><bdi dir='rtl'>شاطرة</bdi></span>
         <span class='phonetic' lang='en'>SHAAT-ra</span>
         <span class='variant'>Also: <span class='native-inline' lang='ar'><bdi dir='rtl'>برافو</bdi></span> <span class='phonetic-inline'>(BRA-vo)</span></span>
@@ -3135,7 +3166,10 @@
       <p class="show-all">For sitters of Vera and Zara · 193 phrases · English, Russian, Arabic (Syrian), and Spanish · Text only</p>
     </footer>
   </div>
-  <a href="#top" class="to-top" id="to-top">Back to top</a>
+  <div class="to-top-wrap">
+    <a class="btn btn-back-card to-card-float" id="to-card" href="index.html">Back to Vera’s card</a>
+    <a href="#top" class="to-top" id="to-top">Back to top</a>
+  </div>
   <script>
 
     (function () {
@@ -3254,10 +3288,12 @@
       window.addEventListener("beforeprint", function () { setAllOpen(true); });
 
       var toTop = document.getElementById("to-top");
+      var toCard = document.getElementById("to-card");
       if (toTop) {
         var toggleTop = function () {
-          if (window.scrollY > 280) toTop.classList.add("is-visible");
-          else toTop.classList.remove("is-visible");
+          var on = window.scrollY > 280;
+          toTop.classList.toggle("is-visible", on);
+          if (toCard) toCard.classList.toggle("is-visible", on);
         };
         window.addEventListener("scroll", toggleTop, { passive: true });
         toggleTop();
